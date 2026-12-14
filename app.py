@@ -29,6 +29,7 @@ CONTOH = {
     int(k): v
     for k, v in json.loads((BASE / "contoh_skenario.json").read_text(encoding="utf-8")).items()
 }
+STAT = json.loads((BASE / "statistik_dataset.json").read_text(encoding="utf-8"))
 
 
 @st.cache_resource(show_spinner=False)
@@ -280,6 +281,23 @@ if "hasil" in st.session_state:
         )
         st.altair_chart(grafik, width="stretch", alt="Distribusi probabilitas tiga kelas stres")
 
+    st.caption("Klik kelas untuk melihat kinerja model per kelas dari laporan:")
+    with st.container(horizontal=True):
+        for i, pendek in enumerate(["Rendah", "Sedang", "Tinggi"]):
+            if st.button(f"Kelas {i} — {pendek}", key=f"lihat_kelas_{i}"):
+                st.session_state["kelas_dipilih"] = i
+    sel = st.session_state.get("kelas_dipilih", pred)
+    met = STAT["metrik_per_kelas"][str(sel)]
+    with st.container(border=True):
+        st.badge(f"Kelas {sel} — {CLASS_INFO[sel][0]}", color="primary")
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Precision", f"{met['precision']:.3f}")
+        m2.metric("Recall", f"{met['recall']:.3f}")
+        m3.metric("F1-score", f"{met['f1']:.3f}")
+        st.caption(CLASS_INFO[sel][2])
+        if sel != pred:
+            st.caption(f"Kelas ini bukan hasil terprediksi. Prediksi Anda: {CLASS_INFO[pred][0]}.")
+
     if pred == 0:
         st.success(saran, icon=":material/check_circle:", title="Tindak lanjut")
     elif pred == 1:
@@ -310,6 +328,44 @@ else:
             "atau muat salah satu skenario contoh dari sidebar.",
             icon=":material/info:",
         )
+
+# ---------------------------------------------------------------- profil & eksperimen
+with st.expander("Profil input dibanding rata-rata dataset", icon=":material/bar_chart:"):
+    singkat = {m[0]: m[1] for m in META}
+    profil = pd.DataFrame(
+        {
+            "Fitur": [singkat[f] for f in FEATURES],
+            "Nilai Anda": [values[f] for f in FEATURES],
+            "Rata-rata dataset": [STAT["means"][f] for f in FEATURES],
+        }
+    ).set_index("Fitur")
+    st.caption("Perbandingan nilai input Anda dengan rata-rata 1.100 baris dataset.")
+    st.bar_chart(profil, height=420, stack=False)
+
+with st.expander("Ringkasan eksperimen dari laporan", icon=":material/analytics:"):
+    st.caption("Angka di bawah ini berasal dari Bab IV laporan, bukan pengujian ulang aplikasi.")
+    tabel = pd.DataFrame(STAT["perbandingan_model"]).rename(
+        columns={"model": "Model", "cv": "Validasi silang", "uji": "Data uji"}
+    )
+    for kolom in ("Validasi silang", "Data uji"):
+        tabel[kolom] = (tabel[kolom] * 100).round(1).astype(str) + "%"
+    st.dataframe(tabel, hide_index=True)
+
+    mk = STAT["metrik_model_3b"]
+    mk1, mk2, mk3, mk4 = st.columns(4)
+    mk1.metric("Accuracy", f"{mk['accuracy'] * 100:.1f}%")
+    mk2.metric("Precision", f"{mk['precision'] * 100:.1f}%")
+    mk3.metric("Recall", f"{mk['recall'] * 100:.1f}%")
+    mk4.metric("AUC", f"{mk['auc'] * 100:.1f}%")
+
+    st.caption("Confusion matrix Model 3b pada 220 data uji (baris = aktual, kolom = prediksi).")
+    st.dataframe(
+        pd.DataFrame(
+            STAT["confusion_matrix"],
+            index=["Aktual 0", "Aktual 1", "Aktual 2"],
+            columns=["Prediksi 0", "Prediksi 1", "Prediksi 2"],
+        )
+    )
 
 # ---------------------------------------------------------------- informasi
 with st.expander("Spesifikasi model dan catatan metrik", icon=":material/info:"):

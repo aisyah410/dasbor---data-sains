@@ -17,6 +17,8 @@ Silakan buat branch sendiri untuk revisi atau penambahan fitur.
 - Kartu hasil berisi kelas, keyakinan model, grafik probabilitas tiga kelas, dan saran tindak lanjut.
 - Tombol **Reset** mengembalikan seluruh input ke nilai awal.
 - Panel **Spesifikasi model dan catatan metrik** serta disclaimer etis.
+- Klik kelas hasil prediksi untuk melihat precision/recall/F1 per kelas dari laporan.
+- Expander **Profil input** (nilai Anda vs rata-rata dataset) dan **Ringkasan eksperimen** (Tabel Bab IV).
 
 ## Cara menjalankan
 
@@ -39,9 +41,13 @@ jika port 8501 sudah dipakai. Tema dibaca dari `.streamlit/config.toml` saat ser
 | `scaler.pkl` | `MinMaxScaler` yang di-fit hanya pada 880 data latih (dari Yuza) |
 | `feature_names.json` | Urutan 20 fitur sesuai dataset latih |
 | `contoh_skenario.json` | Tiga baris contoh (satu per kelas) untuk tombol *Skenario cepat* |
+| `statistik_dataset.json` | Rata-rata fitur dan angka eksperimen Bab IV (tanpa menyalin dataset) |
+| `cek_app.py` | Cek otomatis tiga preset + tombol Reset (`python cek_app.py`) |
 | `.streamlit/config.toml` | Tema warna, font, radius, dan toolbar |
 | `requirements.txt` | Dependensi Python |
 | `screenshots/` | Tangkapan layar untuk Bab IV.9 laporan |
+| `Aplikasi_Skrining_Stres_BPNN/` | Versi aplikasi milik Aisyah (dibiarkan utuh sebagai bahan gabungan) |
+| `kumpulan_tugas/` | Dokumen, kode EDA/preprocessing, workflow Orange, dan dataset untuk pengumpulan |
 
 ## Alur input → proses → output
 
@@ -64,9 +70,21 @@ jika port 8501 sudah dipakai. Tema dibaca dari `.streamlit/config.toml` saat ser
 
 ## Screenshot untuk laporan
 
-Folder `screenshots/` berisi enam tangkapan layar versi terbaru (tampilan awal, formulir,
-hasil ketiga kelas, dan panel spesifikasi model). Daftar dan saran caption ada di
-`screenshots/daftar_screenshot.md`.
+Folder `screenshots/` berisi delapan tangkapan layar versi gabungan (tampilan awal,
+formulir, hasil ketiga kelas, profil input, ringkasan eksperimen, dan spesifikasi model).
+Daftar dan saran caption ada di `screenshots/daftar_screenshot.md`.
+
+## Kumpulan tugas
+
+Folder `kumpulan_tugas/` berisi satu tempat untuk bahan pengumpulan:
+
+- `dokumen/`: `LAPORAN DATA SAINS.docx`, `laporan_data_understanding.docx`,
+  `laporan_eda.docx`, `laporan_preprocessing.docx`, dan `TUGAS PROJECT 3.pdf`.
+- `kode/`: `eda_analysis.py`, `preprocessing.py`, dan workflow Orange `ipit.ows`.
+- `data/`: `StressLevelDataset.csv` (salinan; dataset asli tidak diubah).
+
+Catatan: laporan utama masih dalam revisi Aisyah, jadi salinan di sini adalah versi
+pada saat pengumpulan dibuat.
 
 ## Catatan
 

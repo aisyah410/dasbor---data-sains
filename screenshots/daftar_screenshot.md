@@ -2,15 +2,16 @@
 
 | File | Keterangan | Saran caption |
 |---|---|---|
-| `01_tampilan_awal.jpg` | Beranda, Kartu KPI, dan sidebar panel demonstrasi | Gambar 4.6 Tampilan awal aplikasi skrining stres |
+| `01_tampilan_awal.jpg` | Beranda, KPI, dan panel skenario cepat | Gambar 4.6 Tampilan awal aplikasi skrining stres |
 | `02_formulir_20_faktor.jpg` | Formulir 20 faktor dalam lima kartu domain | Gambar 4.7 Formulir input 20 faktor skrining |
-| `03_hasil_rendah.jpg` | Hasil prediksi kelas 0 (stres rendah) beserta grafik probabilitas | Gambar 4.8 Hasil skrining kelas stres rendah |
-| `04_hasil_sedang.jpg` | Hasil prediksi kelas 1 (stres sedang) beserta grafik probabilitas | Gambar 4.9 Hasil skrining kelas stres sedang |
-| `05_hasil_tinggi.jpg` | Hasil prediksi kelas 2 (stres tinggi) dan saran konsultasi | Gambar 4.10 Hasil skrining kelas stres tinggi |
-| `06_spesifikasi_model.jpg` | Panel spesifikasi arsitektur dan metrik model | Gambar 4.11 Panel spesifikasi model pada aplikasi |
+| `03_hasil_rendah.jpg` | Hasil kelas 0 (stres rendah) dan probabilitas | Gambar 4.8 Hasil skrining kelas stres rendah |
+| `04_hasil_sedang.jpg` | Hasil kelas 1 (stres sedang) dan probabilitas | Gambar 4.9 Hasil skrining kelas stres sedang |
+| `05_hasil_tinggi.jpg` | Hasil kelas 2 (stres tinggi) dan probabilitas | Gambar 4.10 Hasil skrining kelas stres tinggi |
+| `06_profil_input.jpg` | Perbandingan nilai input dengan rata-rata dataset | Gambar 4.11 Profil input pengguna dibanding dataset |
+| `07_ringkasan_eksperimen.jpg` | Tabel perbandingan model, metrik, dan confusion matrix | Gambar 4.12 Ringkasan eksperimen pada aplikasi |
+| `08_spesifikasi_model.jpg` | Panel spesifikasi arsitektur dan metrik model | Gambar 4.13 Panel spesifikasi model |
 
-Catatan untuk penyusun laporan:
-- Nomor gambar di atas bersifat usulan. Sesuaikan dengan penomoran Gambar 4.1–4.5 yang sudah ada.
-- Screenshot diambil dari versi tampilan terbaru (dashboard presentasi). File lama sudah diganti.
-- Ketiga hasil prediksi diperoleh lewat tombol **Skenario cepat → Muat → Jalankan skrining**,
-  sehingga mudah direproduksi saat demonstrasi di kelas.
+Catatan:
+- Nomor gambar bersifat usulan; sesuaikan dengan penomoran Gambar 4.1–4.5 di laporan.
+- Screenshot diambil dari versi gabungan (dashboard + fitur dari aplikasi Aisyah).
+- Hasil prediksi dibuat lewat **Skenario cepat → Muat → Jalankan skrining** agar mudah direproduksi.
