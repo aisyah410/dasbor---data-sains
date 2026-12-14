@@ -62,6 +62,11 @@ st.html(
       [class*="st-key-domain-"] h4 { font-size: 1rem !important; }
       .st-key-hero * { color: #ffffff !important; }
       .st-key-hero .st-badge { background: rgba(255, 255, 255, 0.18) !important; }
+      .st-key-hero .stMarkdownBadge {
+        background: rgba(255, 255, 255, 0.20) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
     </style>
     """
 )
@@ -107,6 +112,36 @@ META = [
     ("extracurricular_activities", "Ekstrakurikuler", 0, 5, 3, "slider", "Skala 0–5"),
     ("bullying", "Perundungan", 0, 5, 2, "slider", "Skala 0–5"),
 ]
+
+# Penjelasan tiap faktor: (arti singkat, arah). Arah: "risiko" = makin ke kanan makin parah,
+# "protektif" = makin ke kanan makin baik, "kategori" = bukan skala baik-buruk.
+PENJELASAN = {
+    "anxiety_level": ("Rasa cemas, gelisah, atau khawatir berlebihan dan sulit rileks.", "risiko"),
+    "self_esteem": ("Seberapa percaya diri dan menghargai diri sendiri.", "protektif"),
+    "mental_health_history": ("Pernah mengalami atau didiagnosis gangguan kesehatan mental? 0 = tidak, 1 = ya.", "kategori"),
+    "depression": ("Rasa sedih berkepanjangan, hilang minat, mudah lelah, putus asa.", "risiko"),
+    "headache": ("Seberapa sering dan seberapa parah sakit kepala yang dialami.", "risiko"),
+    "blood_pressure": ("Kategori tekanan darah: 1 = rendah, 2 = normal, 3 = tinggi.", "kategori"),
+    "sleep_quality": ("Seberapa cukup dan nyenyak tidur sehari-hari.", "protektif"),
+    "breathing_problem": ("Sesak napas atau napas pendek yang mengganggu aktivitas.", "risiko"),
+    "noise_level": ("Seberapa bising tempat tinggal atau tempat belajar (kendaraan, tetangga, keramaian) sampai mengganggu konsentrasi dan istirahat.", "risiko"),
+    "living_conditions": ("Kelayakan tempat tinggal: bersih, nyaman, cukup ruang, dan fasilitas memadai.", "protektif"),
+    "safety": ("Rasa aman di rumah dan lingkungan sekitar.", "protektif"),
+    "basic_needs": ("Terpenuhinya kebutuhan dasar: makan, pakaian, tempat tinggal, perlengkapan sekolah.", "protektif"),
+    "academic_performance": ("Seberapa baik nilai dan prestasi belajar menurut penilaian sendiri.", "protektif"),
+    "study_load": ("Banyaknya tugas, PR, ujian, dan jam belajar yang harus dijalani.", "risiko"),
+    "teacher_student_relationship": ("Kedekatan dan dukungan dari guru terhadap pelajar.", "protektif"),
+    "future_career_concerns": ("Kekhawatiran tentang masa depan, kelanjutan studi, dan pekerjaan.", "risiko"),
+    "social_support": ("Dukungan dari keluarga, teman, atau orang dekat saat butuh bantuan.", "protektif"),
+    "peer_pressure": ("Tekanan dari teman sebaya untuk ikut atau menyesuaikan diri.", "risiko"),
+    "extracurricular_activities": ("Banyaknya kegiatan di luar pelajaran (organisasi, olahraga, klub). Pada dataset, nilai tinggi cenderung beriringan dengan stres lebih tinggi (beban tambahan).", "risiko"),
+    "bullying": ("Seberapa sering mengalami perundungan (diejek, dikucilkan, diganggu).", "risiko"),
+}
+ARAH_TEKS = {
+    "risiko": ":red[Makin ke kanan = makin parah]",
+    "protektif": ":green[Makin ke kanan = makin baik] (kiri = makin parah)",
+    "kategori": ":gray[Pilih kategori, bukan skala baik–buruk]",
+}
 
 DOMAINS = [
     ("Psikologi", ":material/psychology:", META[0:4]),
@@ -188,6 +223,14 @@ kpi[2].metric("Akurasi uji", "89,1%", help="Artefak model yang dipakai aplikasi 
 st.header("Formulir skrining", icon=":material/edit_note:")
 st.caption("Nilai dibatasi sesuai rentang pada data dictionary. Pilih skenario cepat di sidebar untuk demonstrasi.")
 
+st.info(
+    "**Cara membaca slider:** nilai dibaca dari kiri ke kanan. Pada faktor bertanda "
+    ":red[makin ke kanan = makin parah] (mis. kebisingan, kecemasan), geser ke kanan jika kondisinya makin berat. "
+    "Pada faktor bertanda :green[makin ke kanan = makin baik] (mis. kualitas tidur, dukungan sosial), "
+    "geser ke kanan jika kondisinya makin baik.",
+    icon=":material/info:",
+)
+
 values = {}
 
 
@@ -205,6 +248,8 @@ def tampil_domain(kolom, domain, icon, items):
                 values[nama] = int(
                     st.slider(label, min_value=lo, max_value=hi, step=1, key=key, help=bantuan)
                 )
+            arti, arah = PENJELASAN[nama]
+            st.caption(f"{arti} {ARAH_TEKS[arah]}")
 
 
 baris_pertama = st.columns(3, border=True, gap="medium")
